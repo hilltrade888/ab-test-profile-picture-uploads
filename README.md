@@ -33,6 +33,16 @@ The full proposal is in [`docs/experiment-proposal.docx`](docs/experiment-propos
 - **Learning about the funnel:** step-by-step tracking shows exactly where users drop out of the upload flow, which feeds the next experiment.
 - **Low risk:** feature flags allow an instant rollback, and guardrails protect onboarding completion.
 
+## Other approaches considered
+
+| Approach | Idea | Strengths | Trade-offs |
+|---|---|---|---|
+| **Reorder the funnel** | Move the photo upload before the short-summary step | Catches users while motivation is highest; a single, simple change | Changes two steps at once, so the summary step also needs watching as a guardrail |
+| **Photo Spotlight** (this repo, V1) | Redesign step 3 so the photo is the main action | Fixes the weak call to action and extra modal directly | A bigger design change, so it is harder to tell which part caused a lift |
+| **Save Nudge** (this repo, V2) | One-time reminder when saving without a photo | Leaves the page as is, so the effect is easy to attribute | Adds a step for users who skip, so completion must be watched |
+
+Whichever approach wins, the same assignment, tracking and analysis code in this repo can measure it. Reordering the funnel is a good candidate for a follow-up test against the winner. Widening the audience to existing users who never finished onboarding is another option, as long as they are analysed as a separate segment.
+
 ## Repository layout
 
 ```
