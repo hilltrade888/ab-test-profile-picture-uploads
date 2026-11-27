@@ -1,0 +1,15 @@
+{
+  "name": "ab-test-profile-picture-uploads",
+  "version": "1.0.0",
+  "description": "A/B test proposal and implementation kit to increase profile picture uploads in a 3-step onboarding funnel.",
+  "license": "MIT",
+  "author": "Justin Hill",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/js/*.test.js",
+    "test:py": "python3 -m unittest discover -s tests/py -v",
+    "analyze": "python3 analysis/simulate.py && python3 analysis/analyze.py",
+    "mockups": "node mockups/shot.js"
+  },
+  "engines": { "node": ">=18" }
+}
